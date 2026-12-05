@@ -269,7 +269,7 @@ CH_TO_GB_SWISS = {
                 "section": "passport",
                 "title": "Validity",
                 "summary": "The passport must be valid for the whole time in the UK.",
-                "source": ["eu_swiss_visitors"],
+                "source": [("eu_swiss_visitors", "This must be valid for the whole time you are in the UK")],
             },
             {
                 "section": "passport",

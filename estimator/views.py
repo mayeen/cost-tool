@@ -10,6 +10,7 @@ from .forms import EstimatorForm
 from .rules import switzerland as ch
 from .rules import uk
 from .rules.immigration import SOURCES, get_route
+from .rules.citations import cite
 
 #tab2
 SECTIONS = [
@@ -144,7 +145,7 @@ def build_sections(route, visa):
                 items.append({
                     "title": req["title"],
                     "summary": req["summary"],
-                    "sources": [SOURCES[k] for k in req["source"]],
+                    "sources": [cite(SOURCES, entry) for entry in req["source"]],
                 })
         sections.append({"title": title, "items": items})
     return sections
