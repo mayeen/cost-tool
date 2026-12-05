@@ -70,7 +70,7 @@ def build_cost_result(inp):
                 {"name": "UK employer National Insurance",
                  "tag": "Swiss system applies, see below",
                  "sources": uk_src(uk.SOCIAL_SECURITY["source"]),
-                 "amounts": [uk.SOCIAL_SECURITY["uk_employer_ni"] for n in numbers]},
+                 "amounts": [uk.SOCIAL_SECURITY["uk_employer_ni"] for n in numbers]}, # 0 tax for our usecase
             ],
         },
         {
@@ -150,13 +150,18 @@ def build_sections(route, visa):
     return sections
 
 def build_timeline(route, visa, start_date):
-    steps = []
-    lead_weeks = 0
+    all_steps = visa["timeline"] + route["common"]["timeline"]
 
-    for step in visa["timeline"] + route["common"]["timeline"]:
+    steps = []
+    sequential_weeks = 0
+    longest_parallel = 0
+
+    for step in all_steps:
         parallel = step.get("parallel", False)
-        if not parallel:
-            lead_weeks += step["weeks"]
+        if parallel:
+            longest_parallel = max(longest_parallel, step["weeks"])
+        else:
+            sequential_weeks += step["weeks"]
 
         steps.append({
             "name": step["name"],
@@ -165,7 +170,8 @@ def build_timeline(route, visa, start_date):
             "sources": [SOURCES[k] for k in step["source"]],
         })
 
-    all_steps = visa["timeline"] + route["common"]["timeline"]
+    lead_weeks = max(sequential_weeks, longest_parallel)
+
     return {
         "steps": steps,
         "lead_weeks": lead_weeks,
