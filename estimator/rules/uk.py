@@ -25,9 +25,9 @@ SOURCES = {
         "title": "GOV.UK: Social security contributions for workers coming to the UK from the EEA or Switzerland",
         "url": "https://www.gov.uk/guidance/social-security-contributions-for-workers-coming-to-the-uk-from-the-eea-or-switzerland",
     },
-    "accommodation": {
+    "accommodation_report": {
         "title": "GOV.UK: Expenses and benefits: accommodation",
-        "url": "https://www.gov.uk/expenses-and-benefits-accommodation",
+        "url": "https://www.gov.uk/expenses-and-benefits-accommodation/what-to-report-and-pay",
     },
     "relocation_exempt": {
         "title": "GOV.UK: Expenses and benefits: relocation costs: what's exempt",
@@ -59,7 +59,8 @@ INCOME_TAX = {
         {"name": "Higher rate", "up_to": Decimal("125140"), "rate": Decimal("0.40")},
         {"name": "Additional rate", "up_to": None, "rate": Decimal("0.45")},
     ],
-    "source": ["income_tax_rates", "allowance_taper", "income_tax_bands"],
+    #"source": ["income_tax_rates", "allowance_taper", "income_tax_bands"],
+    "source": [("income_tax_rates", "Up to £12,570", "45%")],
 }
 
 
@@ -68,7 +69,8 @@ INCOME_TAX = {
 GROSS_UP = {
     "tolerance": Decimal("0.001"),   # stop iteration when difference is less than this
     "max_rounds": 100,               # safety limit
-    "source": ["tax_equalisation", "gross_up"],
+    "source": [("tax_equalisation", "Use this helpsheet to understand tax equalisation"), 
+               ("gross_up", "There may be circumstances where employers agree to voluntarily meet the tax")],
 }
 
 SOCIAL_SECURITY = {
@@ -81,7 +83,7 @@ SOCIAL_SECURITY = {
         "contributions are paid, so no UK National Insurance is due for the employee "
         "or the employer."
     ),
-    "source": ["social_security_ch", "employer_rates"],
+    "source": [("social_security_ch", "The certificate can be used as evidence that you do not need to pay National Insurance in the UK")],
 }
 
 # Benefit tags
@@ -101,7 +103,7 @@ BENEFITS = [
         "times_per_year": 12,
         "first_year_only": False,
         "tag": TAXABLE_BIK,
-        "source": ["accommodation"],
+        "source": [("accommodation_report", "you must report it to HM Revenue and Customs (HMRC)")],
     },
     {
         "key": "relocation",
@@ -111,7 +113,7 @@ BENEFITS = [
         "times_per_year": 1,
         "first_year_only": True,
         "tag": TAXABLE_CASH,
-        "source": ["relocation_report"],
+        "source": [("relocation_report", "Non-qualifying expenses or benefits where you pay your employee back their costs count as earnings")],
     },
     {
         "key": "moving",
@@ -121,7 +123,7 @@ BENEFITS = [
         "times_per_year": 1,
         "first_year_only": True,
         "tag": NOT_TAXABLE,
-        "source": ["relocation_exempt"],
+        "source": [("relocation_exempt", "Some relocation costs up to £8,000 are exempt from reporting and paying tax and National Insurance")],
     },
     {
         "key": "temporary_housing",
@@ -131,7 +133,7 @@ BENEFITS = [
         "times_per_year": 1,
         "first_year_only": True,
         "tag": TAXABLE_BIK,
-        "source": ["accommodation", "relocation_exempt"],
+        "source": [("accommodation_report", "you must report it to HM Revenue and Customs (HMRC)")],
     },
 ]
 

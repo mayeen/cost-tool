@@ -37,4 +37,5 @@ ASSUMPTIONS = [
     "Hypothetical Swiss social security is the employee share of AHV/IV/EO (5.3%) "
     "and ALV (1.1% up to CHF 148,200). BVG pension is not included.",
     "The same Swiss figures are used for both years.",
+    "Swiss sources are from PDF and the tax calculator ESTV has been used to calculate the tax, can't highlight corresponding figures"
 ]

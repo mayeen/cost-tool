@@ -32,10 +32,10 @@ def build_cost_result(inp):
     years = [year_result(inp, n) for n in numbers]
 
     def uk_src(keys):
-        return [uk.SOURCES[k] for k in keys]
+        return [cite(uk.SOURCES, k) for k in keys]
 
     def ch_src(keys):
-        return [ch.SOURCES[k] for k in keys]
+        return [cite(ch.SOURCES, k) for k in keys]
 
     def each_year(key):
         return [y[key] for y in years]
