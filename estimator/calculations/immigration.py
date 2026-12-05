@@ -3,6 +3,7 @@ from decimal import Decimal
 from ..rules.immigration import SOURCES
 from datetime import timedelta
 import math
+from ..rules.citations import cite
 
 def format_money_string(amount):
     return f"£{amount:,.0f}"
@@ -105,7 +106,7 @@ def calculate_cost(cost, assignment_months, visa_length_months):
         if visa_length_months <= band * 12:
             return cost["up_to_3_years"], f"Visa up to {band} years"
         return cost["over_3_years"], f"Visa over {band} years"
-    if basis == "per_year_half_bands":
+    if basis == "per_year_half_bands": #price per year x years, rounded to half years: health surcharge
         years = Decimal(visa_length_months // 12)
         rest = visa_length_months % 12
         if rest > 6:
@@ -113,7 +114,7 @@ def calculate_cost(cost, assignment_months, visa_length_months):
         elif rest > 0:
             years += Decimal("0.5")
         return cost["per_year"] * years, f"{years} years x {format_money_string(cost['per_year'])}"
-    if basis == "first_12_then_6":
+    if basis == "first_12_then_6": #skills charge
         extra_blocks = math.ceil(max(assignment_months - 12, 0) / 6)
         amount = cost["first_12_months"] + extra_blocks * cost["each_extra_6_months"]
         return amount, f"First 12 months + {extra_blocks} x 6 months"
@@ -133,6 +134,6 @@ def build_cost_rows(route, visa, inp):
             "name": cost["name"],
             "basis": basis_text,
             "amount": amount,
-            "sources": [SOURCES[k] for k in cost["source"]],
+            "sources": [cite(SOURCES, entry) for entry in cost["source"]],
         })
     return rows

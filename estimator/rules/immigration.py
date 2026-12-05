@@ -90,14 +90,15 @@ SSW_VISA = {
             "section": "work_permit",
             "title": "Senior or Specialist Worker visa",
             "summary": "For moving to an eligible job at the employer's UK branch.",
-            "source": ["ssw_overview"],
+            "source": [("ssw_overview",
+                        "allows you to come to or stay in the UK to do an eligible job")],
         },
         {
             "section": "work_permit",
             "title": "Visa length",
             "summary": "The time on the certificate of sponsorship plus 14 days, "
                        "or 5 years, whichever is shorter.",
-            "source": ["ssw_overview"],
+            "source": [("ssw_overview", "for whichever is shorter of", "5 years")],
         },
 
         #  Passport
@@ -106,7 +107,8 @@ SSW_VISA = {
             "title": "Needed for the visa application",
             "summary": "The visa application needs a valid passport or other document "
                        "showing identity and nationality.",
-            "source": ["ssw_documents"],
+            "source": [("ssw_documents",
+                        "a valid passport or other document that shows your identity and nationality")],
         },
 
         #  Employer duties
@@ -114,28 +116,43 @@ SSW_VISA = {
             "section": "employer_duty",
             "title": "Hold a Worker sponsor licence",
             "summary": "The Senior or Specialist Worker visa falls under the Worker licence.",
-            "source": ["sponsor_licence_types", "sponsor_licence"],
+            "source": [("sponsor_licence_types",
+                        "Senior or Specialist Worker visa (Global Business Mobility)")],
         },
         {
             "section": "employer_duty",
             "title": "Assign a certificate of sponsorship",
-            "summary": "The employer must pay the certificate fee for Global Business "
-                       "Mobility routes and must not pass it on to the worker.",
-            "source": ["sponsor_cos"],
+            "summary": "The employer must pay the certificate fee itself for Global "
+                       "Business Mobility routes.",
+            "source": [("sponsor_cos",
+                        "You must pay the certificate of sponsorship fee yourself",
+                        "person on any of the Global Business Mobility routes")],
         },
         {
             "section": "employer_duty",
             "title": "Pay the Immigration Skills Charge",
             "summary": "Applies to this visa. The exemption covers EU nationals only, "
                        "so it does not cover a Swiss national.",
-            "source": ["sponsor_isc"],
+            "source": [("sponsor_isc",
+                        "You will not have to pay the charge if all of the following apply",
+                        "they are a national of an EU country")],
         },
         {
             "section": "employer_duty",
-            "title": "Ongoing sponsor duties",
-            "summary": "Check right to work, keep records, track attendance and report "
-                       "significant business changes within 20 working days.",
-            "source": ["sponsor_duties"],
+            "title": "Monitor sponsored workers",
+            "summary": "Keep HR systems to monitor immigration status, keep document copies "
+                       "and right to work checks, track attendance and report problems to UKVI.",
+            "source": [("sponsor_duties",
+                        "You must have HR systems in place that let you",
+                        "report to UKVI if there is a problem")],
+        },
+        {
+            "section": "employer_duty",
+            "title": "Report business changes",
+            "summary": "Report significant changes in the business within 20 working days.",
+            "source": [("sponsor_duties",
+                        "You must report any significant changes in your own circumstances "
+                        "within 20 working days")],
         },
     ],
 
@@ -147,21 +164,21 @@ SSW_VISA = {
             "band_years": 3,
             "up_to_3_years": Decimal("819"),
             "over_3_years": Decimal("1618"),
-            "source": ["ssw_costs"],
+            "source": [("ssw_costs", "£819 per person", "£1,618 per person")],
         },
         {
             "key": "ihs",
             "name": "Immigration Health Surcharge",
             "basis": "per_year_half_bands",
             "per_year": Decimal("1035"),
-            "source": ["ihs"],
+            "source": [("ihs", "£1,035 per year for all other visa and immigration applications")],
         },
         {
             "key": "cos",
             "name": "Certificate of sponsorship",
             "basis": "one_off",
             "amount": Decimal("525"),
-            "source": ["sponsor_cos", "sponsor_licence_types"],
+            "source": [("sponsor_cos", "Worker (except workers on the International Sportsperson visa)", "£525")],
         },
         {
             "key": "isc",
@@ -169,7 +186,7 @@ SSW_VISA = {
             "basis": "first_12_then_6",
             "first_12_months": Decimal("1320"),
             "each_extra_6_months": Decimal("660"),
-            "source": ["sponsor_isc"],
+            "source": [("sponsor_isc", "£1,320", "£660")],
         },
         {
             "key": "licence",
@@ -177,7 +194,7 @@ SSW_VISA = {
             "basis": "one_off",
             "amount": Decimal("1682"),
             "only_if_no_licence": True,
-            "source": ["sponsor_licence"],
+            "source": [("sponsor_licence", "£1,682")],
         },
     ],
 
@@ -187,13 +204,13 @@ SSW_VISA = {
             "duration": "Usually under 8 weeks",
             "weeks": 8,
             "only_if_no_licence": True,
-            "source": ["sponsor_licence"],
+            "source": [("sponsor_licence", "Most applications are dealt with in less than 8 weeks")],
         },
         {
             "name": "Visa decision",
             "duration": "Usually 3 weeks",
             "weeks": 3,
-            "source": ["ssw_overview"],
+            "source": [("ssw_overview", "usually get a decision on your visa within", "3 weeks")],
         },
     ],
 
@@ -223,7 +240,8 @@ CH_TO_GB_SWISS = {
                 "title": "Work visa needed",
                 "summary": "Swiss citizens coming to work in the UK for longer than 6 months "
                            "need a visa.",
-                "source": ["eu_swiss_visitors"],
+                "source": [("eu_swiss_visitors",
+                            "to work in the UK for longer than 6 months, they need to apply for a visa")],
             },
 
             #  Business visit
@@ -232,50 +250,62 @@ CH_TO_GB_SWISS = {
                 "title": "No visa needed, but an ETA is",
                 "summary": "Swiss citizens need an electronic travel authorisation (ETA) "
                            "to visit the UK without a visa.",
-                "source": ["eu_swiss_visitors"],
+                "source": [("eu_swiss_visitors",
+                            "need an electronic travel authorisation (ETA) to travel to the UK without a visa")],
             },
             {
                 "section": "business_visit",
                 "title": "What the visit can include",
                 "summary": "Meetings, conferences and seminars; negotiating and signing "
                            "deals and contracts.",
-                "source": ["visitor_permitted"],
+                "source": [("visitor_permitted",
+                            "attend meetings, conferences, seminars",
+                            "negotiate and sign deals and contracts")],
             },
             {
                 "section": "business_visit",
                 "title": "No work allowed on the visit",
                 "summary": "No paid or unpaid work for a UK company. The job can only "
                            "start once the work visa is granted.",
-                "source": ["eta_can_do"],
+                "source": [("eta_can_do", "do paid or unpaid work for a UK company")],
             },
             {
                 "section": "business_visit",
-                "title": "ETA cost and validity",
-                "summary": "£20. Valid for 2 years or until the passport expires. "
-                           "Decision usually within 1 day, at most 3 working days.",
-                "source": ["eta_apply"],
+                "title": "ETA cost",
+                "summary": "£20 to apply.",
+                "source": [("eta_apply", "It costs £20 to apply online or through the UK ETA app")],
+            },
+            {
+                "section": "business_visit",
+                "title": "ETA validity",
+                "summary": "Valid for 2 years or until the passport expires, whichever is sooner.",
+                "source": [("eta_apply",
+                            "An ETA lasts for 2 years or until your passport expires, whichever is sooner")],
             },
 
             #  Passport
             {
                 "section": "passport",
                 "title": "Passport required",
-                "summary": "A Swiss ID card is accepted only in specific cases, such as EU "
+                "summary": "A Swiss ID card can only be used in listed cases, such as EU "
                            "Settlement Scheme status or a frontier worker permit. None apply "
                            "here, so the employee needs a passport.",
-                "source": ["eu_swiss_visitors"],
+                "source": [("eu_swiss_visitors",
+                            "You can use a valid national identity card to enter the UK",
+                            "have a frontier worker permit")],
             },
             {
                 "section": "passport",
                 "title": "Validity",
                 "summary": "The passport must be valid for the whole time in the UK.",
-                "source": [("eu_swiss_visitors", "This must be valid for the whole time you are in the UK")],
+                "source": [("eu_swiss_visitors",
+                            "This must be valid for the whole time you are in the UK")],
             },
             {
                 "section": "passport",
                 "title": "ETA linked to the passport",
                 "summary": "The ETA is linked to the passport used to apply for it.",
-                "source": ["eta_apply"],
+                "source": [("eta_apply", "Your ETA will be linked to the passport you applied with")],
             },
         ],
 
@@ -285,7 +315,7 @@ CH_TO_GB_SWISS = {
                 "name": "ETA for the business visit",
                 "basis": "one_off",
                 "amount": Decimal("20"),
-                "source": ["eta_apply"],
+                "source": [("eta_apply", "It costs £20 to apply online or through the UK ETA app")],
             },
         ],
 
@@ -295,7 +325,7 @@ CH_TO_GB_SWISS = {
                 "duration": "1 to 3 working days",
                 "weeks": 0,
                 "parallel": True,
-                "source": ["eta_apply"],
+                "source": [("eta_apply", "usually get a decision by email within a day, but it can take up to 3 working days")],
             },
         ],
 

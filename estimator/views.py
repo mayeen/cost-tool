@@ -168,7 +168,7 @@ def build_timeline(route, visa, start_date):
             "name": step["name"],
             "duration": step["duration"],
             "parallel": parallel,
-            "sources": [SOURCES[k] for k in step["source"]],
+            "sources": [cite(SOURCES, entry) for entry in step["source"]],
         })
 
     lead_weeks = max(sequential_weeks, longest_parallel)
