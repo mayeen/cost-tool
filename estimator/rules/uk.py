@@ -60,7 +60,12 @@ INCOME_TAX = {
         {"name": "Additional rate", "up_to": None, "rate": Decimal("0.45")},
     ],
     #"source": ["income_tax_rates", "allowance_taper", "income_tax_bands"],
-    "source": [("income_tax_rates", "Up to £12,570", "45%")],
+        "source": [
+        ("income_tax_rates", "Up to £12,570", "45%"),
+        ("allowance_taper",
+         "Your personal allowance goes down by £1 for every £2 that your "
+         "adjusted net income is above £100,000"),
+    ],
 }
 
 
