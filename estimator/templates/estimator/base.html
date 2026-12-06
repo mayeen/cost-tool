@@ -15,6 +15,10 @@
   </header>
 
   <main class="wrap">
+    <div class="voice-bar">
+      <button type="button" id="mic-button">Ask by voice</button>
+      <p id="voice-transcript">Example: "I want to move an engineer from Switzerland to the UK. How much will it cost and which immigration routes are available?"</p>
+    </div>
     <nav class="tabs" aria-label="Tool sections">
       <a href="{% url 'cost' %}{% if request.GET %}?{{ request.GET.urlencode }}{% endif %}" class="tab"{% if active_tab == 'cost' %} aria-current="page"{% endif %}>1. Cost estimate</a>
       <a href="{% url 'immigration' %}{% if request.GET %}?{{ request.GET.urlencode }}{% endif %}" class="tab"{% if active_tab == 'immigration' %} aria-current="page"{% endif %}>2. Immigration</a>
@@ -25,6 +29,8 @@
       {% block content %}{% endblock %}
     </div>
   </main>
+<script src="https://aka.ms/csspeech/jsbrowserpackageraw"></script>
+<script src="{% static 'estimator/voice.js' %}"></script>
 </body>
 
 </html>

@@ -1,6 +1,8 @@
 import math
 from datetime import timedelta
-
+import requests
+from django.conf import settings
+from django.http import JsonResponse
 from django.shortcuts import render
 
 from .calculations.cost import add_totals, benefit_amount, year_result
@@ -253,3 +255,12 @@ def immigration(request):
         "result": result
         # "route": route,
                 })
+
+def speech_token(request):
+    response = requests.post(
+        f"https://{settings.AZURE_SPEECH_REGION}.api.cognitive.microsoft.com/sts/v1.0/issueToken",
+        headers={"Ocp-Apim-Subscription-Key": settings.AZURE_SPEECH_KEY},
+        timeout=10,
+    )
+    response.raise_for_status()
+    return JsonResponse({"token": response.text, "region": settings.AZURE_SPEECH_REGION})
