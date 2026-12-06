@@ -65,8 +65,48 @@ SOURCES = {
         "title": "GOV.UK: Healthcare surcharge: how much you pay",
         "url": "https://www.gov.uk/healthcare-immigration-application/how-much-pay",
     },
+    "gt_overview": {
+        "title": "GOV.UK: Graduate Trainee visa",
+        "url": "https://www.gov.uk/graduate-trainee-visa",
+    },
+    "gt_eligibility": {
+        "title": "GOV.UK: Graduate Trainee visa: eligibility",
+        "url": "https://www.gov.uk/graduate-trainee-visa/eligibility",
+    },
+    "gt_costs": {
+        "title": "GOV.UK: Graduate Trainee visa: how much it costs",
+        "url": "https://www.gov.uk/graduate-trainee-visa/how-much-it-costs",
+    },
 }
 
+EMPLOYER_DUTIES = [
+    {
+        "section": "employer_duty",
+        "title": "Assign a certificate of sponsorship",
+        "summary": "The employer must pay the certificate fee itself for Global "
+                    "Business Mobility routes.",
+        "source": [("sponsor_cos",
+                    "You must pay the certificate of sponsorship fee yourself",
+                    "person on any of the Global Business Mobility routes")],
+    },
+    {
+        "section": "employer_duty",
+        "title": "Monitor sponsored workers",
+        "summary": "Keep HR systems to monitor immigration status, keep document copies "
+                    "and right to work checks, track attendance and report problems to UKVI.",
+        "source": [("sponsor_duties",
+                    "You must have HR systems in place that let you",
+                    "report to UKVI if there is a problem")],
+    },
+    {
+        "section": "employer_duty",
+        "title": "Report business changes",
+        "summary": "Report significant changes in the business within 20 working days.",
+        "source": [("sponsor_duties",
+                    "You must report any significant changes in your own circumstances "
+                    "within 20 working days")],
+    },
+]
 
 # Visa: Senior or Specialist Worker (Global Business Mobility)
 SSW_VISA = {
@@ -133,15 +173,7 @@ SSW_VISA = {
             "source": [("sponsor_licence_types",
                         "Senior or Specialist Worker visa (Global Business Mobility)")],
         },
-        {
-            "section": "employer_duty",
-            "title": "Assign a certificate of sponsorship",
-            "summary": "The employer must pay the certificate fee itself for Global "
-                       "Business Mobility routes.",
-            "source": [("sponsor_cos",
-                        "You must pay the certificate of sponsorship fee yourself",
-                        "person on any of the Global Business Mobility routes")],
-        },
+
         {
             "section": "employer_duty",
             "title": "Pay the Immigration Skills Charge",
@@ -151,24 +183,8 @@ SSW_VISA = {
                         "You will not have to pay the charge if all of the following apply",
                         "they are a national of an EU country")],
         },
-        {
-            "section": "employer_duty",
-            "title": "Monitor sponsored workers",
-            "summary": "Keep HR systems to monitor immigration status, keep document copies "
-                       "and right to work checks, track attendance and report problems to UKVI.",
-            "source": [("sponsor_duties",
-                        "You must have HR systems in place that let you",
-                        "report to UKVI if there is a problem")],
-        },
-        {
-            "section": "employer_duty",
-            "title": "Report business changes",
-            "summary": "Report significant changes in the business within 20 working days.",
-            "source": [("sponsor_duties",
-                        "You must report any significant changes in your own circumstances "
-                        "within 20 working days")],
-        },
-    ],
+
+    ] + EMPLOYER_DUTIES,
 
     "costs": [
         {
@@ -242,6 +258,128 @@ SSW_VISA = {
     ],
 }
 
+# Visa: Graduate Trainee (Global Business Mobility)
+GT_VISA = {
+    "key": "gt",
+    "name": "Graduate Trainee visa (Global Business Mobility)",
+
+    # thresholds for the eligibility check
+    "thresholds": {
+        "min_salary_gbp": Decimal("27300"),
+        "salary_rule": "or 70% of the job's going rate, whichever is higher",
+        "salary_source": [("gt_eligibility", "You must be paid at least £27,300 or 70% of the")],
+
+        "min_months_with_employer": 3,
+        "months_source": [("gt_eligibility",
+                           "You must have worked for your employer outside of the UK "
+                           "for 3 months immediately before the date you apply")],
+
+        "max_stay_months": 12,
+        "length_source": [("gt_overview", "for whichever is shorter of", "12 months")],
+        "visa_extra_days": 14,
+
+        "also_required": [
+            {
+                "label": "Graduate training programme",
+                "text": "The job must be part of a graduate training programme for a "
+                        "managerial or specialist role.",
+                "source": [("gt_overview",
+                            "part of a graduate training programme for a managerial or specialist role")],
+            },
+        ],
+    },
+
+    "requirements": [
+        #  Work permit
+        {
+            "section": "work_permit",
+            "title": "Graduate Trainee visa",
+            "summary": "For moving to the employer's UK branch as part of a graduate "
+                       "training programme.",
+            "source": [("gt_overview",
+                        "allows you to come to or stay in the UK to work for your employer "
+                        "in their UK branch")],
+        },
+        {
+            "section": "work_permit",
+            "title": "Visa length",
+            "summary": "The time on the certificate of sponsorship plus 14 days, "
+                       "or 12 months, whichever is shorter.",
+            "source": [("gt_overview", "for whichever is shorter of", "12 months")],
+        },
+
+        #  Employer duties
+        {
+            "section": "employer_duty",
+            "title": "Hold a Temporary Worker sponsor licence",
+            "summary": "The Graduate Trainee visa falls under the Temporary Worker licence.",
+            "source": [("sponsor_licence_types", "Graduate Trainee (Global Business Mobility)")],
+        },
+        {
+            "section": "employer_duty",
+            "title": "No Immigration Skills Charge",
+            "summary": "The charge only applies to the Skilled Worker and Senior or "
+                       "Specialist Worker visas.",
+            "source": [("sponsor_isc",
+                        "applying for a Skilled Worker or Senior or Specialist Worker visa")],
+        },
+    ] + EMPLOYER_DUTIES,
+
+    "costs": [
+        {
+            "key": "visa_fee",
+            "name": "Visa application (from outside the UK)",
+            "basis": "one_off",
+            "amount": Decimal("340"),
+            "source": [("gt_costs", "pay the £340 application fee")],
+        },
+        {
+            "key": "ihs",
+            "name": "Immigration Health Surcharge",
+            "basis": "per_year_half_bands",
+            "per_year": Decimal("1035"),
+            "source": [("ihs", "£1,035 per year for all other visa and immigration applications")],
+        },
+        {
+            "key": "cos",
+            "name": "Certificate of sponsorship",
+            "basis": "one_off",
+            "amount": Decimal("55"),
+            "source": [("sponsor_cos", "Temporary Worker", "£55")],
+        },
+        {
+            "key": "licence",
+            "name": "Sponsor licence (Temporary Worker)",
+            "basis": "one_off",
+            "amount": Decimal("611"),
+            "only_if_no_licence": True,
+            "source": [("sponsor_licence", "Temporary Worker", "£611")],
+        },
+    ],
+
+    "timeline": [
+        {
+            "name": "Sponsor licence",
+            "duration": "Usually under 8 weeks",
+            "weeks": 8,
+            "only_if_no_licence": True,
+            "source": [("sponsor_licence", "Most applications are dealt with in less than 8 weeks")],
+        },
+        {
+            "name": "Visa decision",
+            "duration": "Usually 3 weeks",
+            "weeks": 3,
+            "source": [("gt_overview", "usually get a decision on your visa within 3 weeks")],
+        },
+    ],
+
+    "assumptions": [
+        "The UK host company does not yet hold a sponsor licence, so the Temporary Worker "
+        "licence fee and its waiting time are included. The fee is £611 for any sponsor size.",
+        "The job is part of a graduate training programme and the salary meets its going rate.",
+        "The visa salary check uses base salary only. Bonus is not counted.",
+    ],
+}
 
 # Route: Switzerland -> UK, Swiss national
 CH_TO_GB_SWISS = {
@@ -352,7 +490,9 @@ CH_TO_GB_SWISS = {
 
     # candidate visas, each checked separately against its thresholds
     "visas": [
+        GT_VISA,
         SSW_VISA,
+
     ],
 }
 

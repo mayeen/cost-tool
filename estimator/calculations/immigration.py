@@ -94,7 +94,7 @@ def build_verdict(visa, check, inp):
             "sources": cite_all(visa_obj["months_source"]),
         })
 
-        checks.append({
+    checks.append({
         "label": "Length of stay",
         "text": (
             f"{met(check['length_ok'])}. "
