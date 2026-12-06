@@ -5,11 +5,12 @@ and what the employee needs to work there legally.
 
 - **Tab 1, Cost:** tax-equalised employer cost per year and for the whole assignment,
   with the UK tax grossed up by iteration (T = UKTax(I + T)).
-- **Tab 2, Immigration:** work permit, business visit, passport, employer duties,
-  time and cost.
+- **Tab 2, Immigration:** available visa routes with eligibility, timeline and cost,
+  plus work permit, business visit, passport, employer duties and family members.
 
 Covered route: Switzerland (Zurich) -> United Kingdom (London), Swiss national.
-Every rule on the page links to its official source.
+Every requirement and tax rate links to its official source, with the quoted text
+highlighted.
 
 ## Run it
 
@@ -70,6 +71,7 @@ estimator/
     uk.py           UK income tax 2026/27, gross-up settings, benefit tags, social security
     switzerland.py  hypothetical Swiss tax (ESTV) and social security (AHV/IV/EO, ALV)
     immigration.py  visa rules, fees, timeline
+    citations.py    builds source links with the quoted text to highlight
   calculations/     pure Python, no Django: takes inputs + rules, returns numbers
     inputs.py       EstimatorInput dataclass built from the form
     cost.py         Swiss deductions, benefits, UK tax, gross-up, totals
@@ -95,6 +97,33 @@ edit, and each rule carries its source next to the number.
 7. Multiple = total cost / home pay.
 
 All money uses `Decimal`. Values are rounded only for display.
+
+### Immigration routes
+
+Visas from the GOV.UK group "Work in the UK for your overseas employer" that the
+inputs can decide:
+
+| Route | Salary | Time with employer | Longest stay |
+| --- | --- | --- | --- |
+| Senior or Specialist Worker | £52,500 or going rate | 12 months (none from £73,900) | 5 years |
+| Graduate Trainee | £27,300 or 70% of going rate | 3 months | 12 months |
+| Service Supplier | none | 12 months | 6 or 12 months |
+
+Each route is a card with Met / Not met checks and a timeline. Click an eligible
+card to switch requirements, costs, timeline and assumptions to that route.
+Rules the inputs cannot check are listed as "Also required". Family rules are
+shown per route; family costs are not added (the employee is single).
+
+Visas considered: Senior or Specialist Worker, Graduate Trainee and Service
+Supplier (all Global Business Mobility).
+
+### Citations
+
+Links use text fragments (`url#:~:text=quote`): the browser opens the page and
+highlights the quote. Rules store a source key plus the quote, e.g.
+`("ssw_eligibility", "You must be paid at least £52,500")`, or a start and end
+quote for text across lines or table cells. The Swiss sources (BSV PDF, ESTV
+calculator) open without a highlight.
 
 ## Assumptions
 
