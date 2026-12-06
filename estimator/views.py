@@ -4,7 +4,7 @@ from datetime import timedelta
 from django.shortcuts import render
 
 from .calculations.cost import add_totals, benefit_amount, year_result
-from .calculations.immigration import build_cost_rows, build_verdict, months_between, pick_visa
+from .calculations.immigration import build_cost_rows, build_verdict, check_eligibility, months_between, pick_visa
 from .calculations.inputs import EstimatorInput
 from .forms import EstimatorForm
 from .rules import switzerland as ch
@@ -181,6 +181,21 @@ def build_timeline(route, visa, start_date):
         "includes_licence": any(s.get("only_if_no_licence") for s in all_steps),
     }
 
+def build_route_cards(route, inp, selected, query):
+    cards = []
+    for visa in route["visas"]:
+        check = check_eligibility(visa, inp)
+        params = query.copy()
+        params["visa"] = visa["key"]
+        cards.append({
+            "name": visa["name"],
+            "eligible": check["eligible"],
+            "selected": visa is selected and check["eligible"],
+            "link": f"?{params.urlencode()}",
+            "checks": build_verdict(visa, check, inp)["checks"],
+            "lead_weeks": build_timeline(route, visa, inp.start_date)["lead_weeks"],
+        })
+    return cards
 
 # Create your views here.
 def cost(request):
@@ -210,7 +225,7 @@ def immigration(request):
             result = {"not_covered": True}
         else:
             inp = EstimatorInput.from_cleaned_data(data)
-            visa, check = pick_visa(route, inp)
+            visa, check = pick_visa(route, inp, request.GET.get("visa"))
 
             cost_rows = build_cost_rows(route, visa, inp)
 
@@ -218,7 +233,7 @@ def immigration(request):
             result = {
                 "summary": build_summary(form, inp),
                 "eligible": check["eligible"],
-                "verdict": build_verdict(visa, check, inp),
+                "route_cards": build_route_cards(route, inp, visa, request.GET),
                 "sections": build_sections(route, visa),
                 "costs": {
                     "rows": cost_rows,

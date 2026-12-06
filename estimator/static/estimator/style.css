@@ -183,14 +183,64 @@ button:hover { background: #1d4ed8; }
 .context-line p { margin: 0; font-size: 15px; }
 .context-line a { font-size: 14px; }
 
-.verdict {
-  background: #e7f1ff;
-  border: 1px solid #b6d4fe;
-  border-radius: 8px;
-  padding: 20px;
+/* Route cards */
+.route-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
 }
 
-.verdict h2 { margin: 0 0 8px; font-size: 18px; }
+.route-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.route-card h3 { margin: 0 0 6px; padding-right: 36px; font-size: 16px; }
+.route-card .status { margin: 0 0 12px; font-size: 14px; font-weight: 600; }
+.route-card .checks { grid-template-columns: 1fr; }
+
+/* Eligible, not selected: whole card is clickable through the heading link */
+.route-card .pick { color: inherit; text-decoration: none; }
+.route-card .pick::after { content: ""; position: absolute; inset: 0; }
+.route-card .src { position: relative; z-index: 1; }
+.route-card:has(.pick):hover {
+  border-color: #0d6efd;
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.15);
+  cursor: pointer;
+}
+
+/* Selected route */
+.route-card.selected {
+  border: 2px solid #198754;
+  background: #f3faf6;
+  box-shadow: 0 4px 12px rgba(25, 135, 84, 0.15);
+}
+
+.tick {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+.tick circle { fill: #198754; }
+.tick path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Not eligible: greyed out, not clickable */
+.route-card.fail {
+  background: #f8f9fa;
+  color: #6c757d;
+  box-shadow: none;
+}
 
 .checks {
   display: grid;
@@ -295,12 +345,7 @@ td {
 
 .lead-time { margin: 12px 0 0; font-size: 14px; }
 
-.verdict.fail {
-  background: #f8d7da;
-  border-color: #f1aeb5;
-}
-
-Assumptions
+/* Assumptions */
 .assumptions {
   margin: 0;
   padding-left: 22px;

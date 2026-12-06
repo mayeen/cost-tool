@@ -41,9 +41,13 @@ def check_eligibility(visa, inp):
         "assignment_months": assignment_months,
     }
 
+#The chosen visa if it is eligible, else the first eligible one
+def pick_visa(route, inp, chosen_key=None):
+    for visa in route["visas"]:
+        check = check_eligibility(visa, inp)
+        if visa["key"] == chosen_key and check["eligible"]:
+            return visa, check
 
-def pick_visa(route, inp):
-    """First eligiblity check that passes"""
     for visa in route["visas"]:
         check = check_eligibility(visa, inp)
         if check["eligible"]:
