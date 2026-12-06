@@ -77,6 +77,14 @@ SOURCES = {
         "title": "GOV.UK: Graduate Trainee visa: how much it costs",
         "url": "https://www.gov.uk/graduate-trainee-visa/how-much-it-costs",
     },
+    "ss_overview": {
+        "title": "GOV.UK: Service Supplier visa",
+        "url": "https://www.gov.uk/service-supplier-visa",
+    },
+    "ss_costs": {
+        "title": "GOV.UK: Service Supplier visa: how much it costs",
+        "url": "https://www.gov.uk/service-supplier-visa/how-much-it-costs",
+    },
 }
 
 EMPLOYER_DUTIES = [
@@ -381,6 +389,128 @@ GT_VISA = {
     ],
 }
 
+# Visa: Service Supplier (Global Business Mobility)
+SS_VISA = {
+    "key": "ss",
+    "name": "Service Supplier visa (Global Business Mobility)",
+
+    # thresholds for the eligibility check (no salary rule for this visa)
+    "thresholds": {
+        "min_months_with_employer": 12,
+        "months_source": [("ss_overview",
+                           "have worked for your employer for at least 12 months outside the UK")],
+
+        "max_stay_months": 12,
+        "length_source": [("ss_overview",
+                           "You can stay for whichever is the shorter of",
+                           "6 months or 12 months")],
+        "visa_extra_days": 14,
+
+        "also_required": [
+            {
+                "label": "Trade agreement contract",
+                "text": "The employee must provide a service to a UK business under a "
+                        "contract covered by a valid international trade agreement.",
+                "source": [("ss_overview",
+                            "be providing a service to a UK business under a contract that "
+                            "is covered by a valid international trade agreement")],
+            },
+        ],
+    },
+
+    "requirements": [
+        #  Work permit
+        {
+            "section": "work_permit",
+            "title": "Service Supplier visa",
+            "summary": "For providing services to a UK company under a contract.",
+            "source": [("ss_overview",
+                        "if you have a contract to provide services for a UK company")],
+        },
+        {
+            "section": "work_permit",
+            "title": "Visa length",
+            "summary": "The time on the certificate of sponsorship plus 14 days, or "
+                       "6 or 12 months depending on the trade agreement, whichever is shorter.",
+            "source": [("ss_overview",
+                        "You can stay for whichever is the shorter of",
+                        "6 months or 12 months")],
+        },
+
+        #  Employer duties
+        {
+            "section": "employer_duty",
+            "title": "Hold a Temporary Worker sponsor licence",
+            "summary": "The Service Supplier visa falls under the Temporary Worker licence.",
+            "source": [("sponsor_licence_types", "Service Supplier (Global Business Mobility)")],
+        },
+        {
+            "section": "employer_duty",
+            "title": "No Immigration Skills Charge",
+            "summary": "The charge only applies to the Skilled Worker and Senior or "
+                       "Specialist Worker visas.",
+            "source": [("sponsor_isc",
+                        "applying for a Skilled Worker or Senior or Specialist Worker visa")],
+        },
+    ] + EMPLOYER_DUTIES,
+
+    "costs": [
+        {
+            "key": "visa_fee",
+            "name": "Visa application (from outside the UK)",
+            "basis": "one_off",
+            "amount": Decimal("340"),
+            "source": [("ss_costs", "pay the £340 application fee")],
+        },
+        {
+            "key": "ihs",
+            "name": "Immigration Health Surcharge",
+            "basis": "per_year_half_bands",
+            "per_year": Decimal("1035"),
+            "source": [("ihs", "£1,035 per year for all other visa and immigration applications")],
+        },
+        {
+            "key": "cos",
+            "name": "Certificate of sponsorship",
+            "basis": "one_off",
+            "amount": Decimal("55"),
+            "source": [("sponsor_cos", "Temporary Worker", "£55")],
+        },
+        {
+            "key": "licence",
+            "name": "Sponsor licence (Temporary Worker)",
+            "basis": "one_off",
+            "amount": Decimal("611"),
+            "only_if_no_licence": True,
+            "source": [("sponsor_licence", "Temporary Worker", "£611")],
+        },
+    ],
+
+    "timeline": [
+        {
+            "name": "Sponsor licence",
+            "duration": "Usually under 8 weeks",
+            "weeks": 8,
+            "only_if_no_licence": True,
+            "source": [("sponsor_licence", "Most applications are dealt with in less than 8 weeks")],
+        },
+        {
+            "name": "Visa decision",
+            "duration": "Usually 3 weeks",
+            "weeks": 3,
+            "source": [("ss_overview", "usually get a decision on your visa within", "3 weeks")],
+        },
+    ],
+
+    "assumptions": [
+        "The UK host company does not yet hold a sponsor licence, so the Temporary Worker "
+        "licence fee and its waiting time are included. The fee is £611 for any sponsor size.",
+        "The contract with the UK client is covered by a trade agreement that allows "
+        "12 months. Under some agreements the limit is 6 months.",
+        "The employee provides the service as an employee of the Swiss company, "
+        "not as self-employed.",
+    ],
+}
 # Route: Switzerland -> UK, Swiss national
 CH_TO_GB_SWISS = {
     # true whichever visa is used
@@ -490,9 +620,10 @@ CH_TO_GB_SWISS = {
 
     # candidate visas, each checked separately against its thresholds
     "visas": [
-        GT_VISA,
-        SSW_VISA,
 
+        SSW_VISA,
+        GT_VISA,
+        SS_VISA,
     ],
 }
 
