@@ -8,12 +8,19 @@ from ..rules.citations import cite
 def format_money_string(amount):
     return f"£{amount:,.0f}"
 
+def cite_all(entries):
+    return [cite(SOURCES, entry) for entry in entries]
+
+def met(ok):
+    return "Met" if ok else "Not met"
+
 #Check visa thresholds against the inputs.
 def check_eligibility(visa, inp):
 
     visa_obj = visa["thresholds"]
     salary = inp.home_currency_to_host_currency(inp.base_salary_home)
 
+    min_salary = visa_obj["min_salary_gbp"]
     salary_ok = salary >= visa_obj["min_salary_gbp"]
 
     high_earner = visa_obj.get("high_earner_gbp")
@@ -22,11 +29,16 @@ def check_eligibility(visa, inp):
     min_months = visa_obj.get("min_months_with_employer", 0)
     time_ok = is_high_earner or inp.months_with_employer >= min_months
 
+    assignment_months = months_between(inp.start_date, inp.end_date)
+    length_ok = assignment_months <= visa_obj["max_stay_months"]
+
     return {
         "eligible": salary_ok and time_ok,
         "salary_ok": salary_ok,
         "time_ok": time_ok,
+        "length_ok": length_ok,
         "is_high_earner": is_high_earner,
+        "assignment_months": assignment_months,
     }
 
 
@@ -49,15 +61,20 @@ def build_verdict(visa, check, inp):
     else:
         title = f"Not eligible for the {visa['name']}"
 
-    checks = [{
-        "label": "Salary check",
-        "text": (
-            f"{'Met' if check['salary_ok'] else 'Not met'}. "
-            f"{format_money_string(inp.home_currency_to_host_currency(inp.base_salary_home))} a year. "
-            f"Needs at least {format_money_string(visa_obj['min_salary_gbp'])} or the job's going rate, "
-            "whichever is higher."
-        ),
-    }]
+    checks = []
+
+    if "min_salary_gbp" in visa_obj:
+        checks.append({
+            "label": "Salary check",
+            "text": (
+                f"{met(check['salary_ok'])}. "
+                f"{format_money_string(inp.home_currency_to_host_currency(inp.base_salary_home))} a year. "
+                f"Needs at least {format_money_string(visa_obj['min_salary_gbp'])} "
+                f"{visa_obj['salary_rule']}."
+            ),
+            "sources": cite_all(visa_obj["salary_source"]),
+        })
+
     if "min_months_with_employer" in visa_obj:
         high = visa_obj.get("high_earner_gbp")
         if check["is_high_earner"]:
@@ -71,15 +88,32 @@ def build_verdict(visa, check, inp):
         checks.append({
             "label": "Time with employer",
             "text": (
-                f"{'Met' if check['time_ok'] else 'Not met'}. "
+                f"{met(check['time_ok'])}. "
                 f"{inp.years_with_employer} year(s). {rule}"
             ),
+            "sources": cite_all(visa_obj["months_source"]),
         })
 
+        checks.append({
+        "label": "Length of stay",
+        "text": (
+            f"{met(check['length_ok'])}. "
+            f"The assignment is {check['assignment_months']} months. "
+            f"This visa allows at most {visa_obj['max_stay_months']} months."
+        ),
+        "sources": cite_all(visa_obj["length_source"]),
+    })
+
+    for item in visa_obj.get("also_required", []):
+        checks.append({
+            "label": item["label"],
+            "text": f"Also required. {item['text']}",
+            "sources": cite_all(item["source"]),
+        })
     return {
         "title": title,
         "checks": checks,
-        "sources": [SOURCES[k] for k in visa_obj["source"]],
+        #"sources": [SOURCES[k] for k in visa_obj["source"]],
     }
 
 #months between two days rounded
@@ -94,7 +128,7 @@ def months_between(start, end):
 def visa_months(visa, inp):
     t = visa["thresholds"]
     visa_end = inp.end_date + timedelta(days=t["visa_extra_days"])
-    return min(months_between(inp.start_date, visa_end), t["visa_max_years"] * 12)
+    return min(months_between(inp.start_date, visa_end), t["max_stay_months"])
 
 
 def calculate_cost(cost, assignment_months, visa_length_months):

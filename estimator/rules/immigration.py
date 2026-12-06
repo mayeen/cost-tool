@@ -76,12 +76,26 @@ SSW_VISA = {
     # thresholds for the eligibility check
     "thresholds": {
         "min_salary_gbp": Decimal("52500"),
+        "salary_rule": "or the job's going rate, whichever is higher",
+        "salary_source": [("ssw_eligibility", "You must be paid at least £52,500")],
+
         "high_earner_gbp": Decimal("73900"),
         "min_months_with_employer": 12,
-        "source": ["ssw_eligibility"],
+        "months_source": [("ssw_eligibility",
+                           "you must have worked for your employer outside the UK "
+                           "for at least 12 months")],
+
+        "max_stay_months": 60,
+        "length_source": [("ssw_overview", "for whichever is shorter of", "5 years")],
         "visa_extra_days": 14,
-        "visa_max_years": 5,
-        "visa_length_source": ["ssw_overview"],
+
+         "also_required": [
+            {
+                "label": "Eligible occupation",
+                "text": "The job must be on the list of eligible occupations.",
+                "source": [("ssw_eligibility", "on the list of eligible occupations")],
+            },
+        ],
     },
 
     "requirements": [

@@ -16,7 +16,12 @@
         <h2>{{ result.verdict.title }}</h2>
         <div class="checks">
           {% for check in result.verdict.checks %}
-            <p><strong>{{ check.label }}:</strong> {{ check.text }}</p>
+            <p>
+              <strong>{{ check.label }}:</strong> {{ check.text }}
+              {% for source in check.sources %}
+                <a class="src" href="{{ source.url }}" title="{{ source.title }}" target="_blank" rel="noopener">Source</a>
+              {% endfor %}
+            </p>
           {% endfor %}
         </div>
         {% for source in result.verdict.sources %}
