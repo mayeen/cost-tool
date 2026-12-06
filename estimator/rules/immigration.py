@@ -85,6 +85,18 @@ SOURCES = {
         "title": "GOV.UK: Service Supplier visa: how much it costs",
         "url": "https://www.gov.uk/service-supplier-visa/how-much-it-costs",
     },
+    "ssw_family": {
+        "title": "GOV.UK: Senior or Specialist Worker visa: your partner and children",
+        "url": "https://www.gov.uk/senior-specialist-worker-visa/your-partner-and-children",
+    },
+    "gt_family": {
+        "title": "GOV.UK: Graduate Trainee visa: your partner and children",
+        "url": "https://www.gov.uk/graduate-trainee-visa/your-partner-and-children",
+    },
+    "ss_family": {
+        "title": "GOV.UK: Service Supplier visa: your partner and children",
+        "url": "https://www.gov.uk/service-supplier-visa/your-partner-and-children",
+    },
 }
 
 EMPLOYER_DUTIES = [
@@ -115,6 +127,48 @@ EMPLOYER_DUTIES = [
                     "within 20 working days")],
     },
 ]
+
+def family_requirements(key):
+    """Family cards. Every Global Business Mobility visa page has the same wording,
+    so only the source page changes."""
+    return [
+        {
+            "section": "family",
+            "title": "Who can come",
+            "summary": "A husband, wife, civil partner or unmarried partner, and children under 18.",
+            "source": [(key, "your husband, wife, civil partner or unmarried partner",
+                        "your child under 18")],
+        },
+        {
+            "section": "family",
+            "title": "Unmarried partner",
+            "summary": "Must have lived together in a relationship for at least 2 years "
+                       "when applying.",
+            "source": [(key, "been living together in a relationship for at least 2 years "
+                             "when you apply")],
+        },
+        {
+            "section": "family",
+            "title": "Separate applications",
+            "summary": "Each family member applies separately and pays the visa fee.",
+            "source": [(key, "Each family member will need to complete a separate application "
+                             "and pay the visa fee")],
+        },
+        {
+            "section": "family",
+            "title": "Money to support them",
+            "summary": "£285 for a partner, £315 for one child and £200 for each additional "
+                       "child, unless the employer covers them on the certificate of sponsorship.",
+            "source": [(key, "£285 for your partner", "£200 for each additional child"),
+                       (key, "this must be confirmed on your certificate of sponsorship")],
+        },
+        {
+            "section": "family",
+            "title": "Work and study",
+            "summary": "They can work, except as a sportsperson or coach, and study.",
+            "source": [(key, "work, except as a sportsperson or coach")],
+        },
+    ]
 
 # Visa: Senior or Specialist Worker (Global Business Mobility)
 SSW_VISA = {
@@ -192,7 +246,7 @@ SSW_VISA = {
                         "they are a national of an EU country")],
         },
 
-    ] + EMPLOYER_DUTIES,
+    ] + EMPLOYER_DUTIES + family_requirements("ssw_family"),
 
     "costs": [
         {
@@ -331,7 +385,7 @@ GT_VISA = {
             "source": [("sponsor_isc",
                         "applying for a Skilled Worker or Senior or Specialist Worker visa")],
         },
-    ] + EMPLOYER_DUTIES,
+    ] + EMPLOYER_DUTIES+ family_requirements("gt_family"),
 
     "costs": [
         {
@@ -452,7 +506,7 @@ SS_VISA = {
             "source": [("sponsor_isc",
                         "applying for a Skilled Worker or Senior or Specialist Worker visa")],
         },
-    ] + EMPLOYER_DUTIES,
+    ] + EMPLOYER_DUTIES + family_requirements("ss_family"),
 
     "costs": [
         {

@@ -18,6 +18,7 @@ SECTIONS = [
     ("business_visit", "Business visit before the assignment"),
     ("passport", "Passport"),
     ("employer_duty", "Employer duty"),
+    ("family", "Family members"),
 ]
 
 def year_labels(inp):
