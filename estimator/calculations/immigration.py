@@ -20,8 +20,8 @@ def check_eligibility(visa, inp):
     visa_obj = visa["thresholds"]
     salary = inp.home_currency_to_host_currency(inp.base_salary_home)
 
-    min_salary = visa_obj["min_salary_gbp"]
-    salary_ok = salary >= visa_obj["min_salary_gbp"]
+    min_salary = visa_obj.get("min_salary_gbp")
+    salary_ok = min_salary is None or salary >= min_salary
 
     high_earner = visa_obj.get("high_earner_gbp")
     is_high_earner = high_earner is not None and salary >= high_earner
@@ -33,7 +33,7 @@ def check_eligibility(visa, inp):
     length_ok = assignment_months <= visa_obj["max_stay_months"]
 
     return {
-        "eligible": salary_ok and time_ok,
+        "eligible": salary_ok and time_ok and length_ok,    
         "salary_ok": salary_ok,
         "time_ok": time_ok,
         "length_ok": length_ok,
