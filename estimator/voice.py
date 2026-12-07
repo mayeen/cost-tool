@@ -32,7 +32,6 @@ def nullable(kind, description):
 SCHEMA = {
     "type": "object",
     "properties": {
-        "job_title": nullable("string", "Job of the employee, e.g. engineer"),
         "home_country": nullable("string", "ISO 3166 alpha-2 code of the country the employee moves from"),
         "host_country": nullable("string", "ISO 3166 alpha-2 code of the country the employee moves to"),
         "nationality": nullable("string", "Nationality as a lower case English adjective, e.g. swiss"),

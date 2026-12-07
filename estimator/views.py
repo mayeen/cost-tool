@@ -282,7 +282,6 @@ def voice_parse(request):
         return JsonResponse({"error": "Some values could not be used. Please try again."}, status=400)
     return JsonResponse({
         "url": f"{reverse('cost')}?{urlencode(data)}",
-        "job": extracted.get("job_title"),
         "assumed": assumed,
         "notes": notes,
     })
