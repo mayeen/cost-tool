@@ -41,7 +41,10 @@ async function fillForm(text) {
         "Content-Type": "application/json",
         "X-CSRFToken": document.querySelector("[name=csrfmiddlewaretoken]").value,
       },
-      body: JSON.stringify({ text }),
+      body: JSON.stringify({
+        text,
+        current: Object.fromEntries(new URLSearchParams(window.location.search)),
+      }),
     });
     const result = await response.json();
     if (!response.ok) {

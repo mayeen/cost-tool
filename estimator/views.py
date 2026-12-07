@@ -275,9 +275,9 @@ def speech_token(request):
 #Spoken text -> form inputs -> link to tab 1
 @require_POST
 def voice_parse(request):
-    text = json.loads(request.body).get("text", "")
-    extracted = extract(text)
-    data, assumed, notes = build_form_data(extracted)
+    body = json.loads(request.body)
+    extracted = extract(body.get("text", ""))
+    data, assumed, notes = build_form_data(extracted, body.get("current", {}))
     if not EstimatorForm(data).is_valid():
         return JsonResponse({"error": "Some values could not be used. Please try again."}, status=400)
     return JsonResponse({

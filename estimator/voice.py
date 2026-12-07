@@ -70,8 +70,8 @@ def extract(text):
     )
     return json.loads(response.output_text)
 
-#Spoken values where valid, defaults for the rest
-def build_form_data(extracted):
+#Spoken values where valid, then the current form values, defaults for the rest
+def build_form_data(extracted, current):
     form = EstimatorForm()
     data = {"submit": "1"}
     assumed = []
@@ -82,9 +82,11 @@ def build_form_data(extracted):
         valid = value is not None and (not choices or str(value) in choices)
         if valid:
             data[name] = str(value)
+        elif current.get(name):
+            data[name] = current[name]
         else:
             data[name] = default
             assumed.append(form.fields[name].label)
-            if value is not None:
-                notes.append(f"{value} is not covered yet, so {choices[default]} was used.")
+        if value is not None and not valid:
+            notes.append(f"{value} is not covered yet, so {choices[data[name]]} was used.")
     return data, assumed, notes

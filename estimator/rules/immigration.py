@@ -129,8 +129,6 @@ EMPLOYER_DUTIES = [
 ]
 
 def family_requirements(key):
-    """Family cards. Every Global Business Mobility visa page has the same wording,
-    so only the source page changes."""
     return [
         {
             "section": "family",
