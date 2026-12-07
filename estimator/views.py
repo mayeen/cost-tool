@@ -4,6 +4,13 @@ import requests
 from django.conf import settings
 from django.http import JsonResponse
 from django.shortcuts import render
+import json
+from urllib.parse import urlencode
+
+from django.urls import reverse
+from django.views.decorators.http import require_POST
+
+from .voice import build_form_data, extract
 
 from .calculations.cost import add_totals, benefit_amount, year_result
 from .calculations.immigration import build_cost_rows, build_verdict, check_eligibility, months_between, pick_visa
@@ -264,3 +271,18 @@ def speech_token(request):
     )
     response.raise_for_status()
     return JsonResponse({"token": response.text, "region": settings.AZURE_SPEECH_REGION})
+    
+#Spoken text -> form inputs -> link to tab 1
+@require_POST
+def voice_parse(request):
+    text = json.loads(request.body).get("text", "")
+    extracted = extract(text)
+    data, assumed, notes = build_form_data(extracted)
+    if not EstimatorForm(data).is_valid():
+        return JsonResponse({"error": "Some values could not be used. Please try again."}, status=400)
+    return JsonResponse({
+        "url": f"{reverse('cost')}?{urlencode(data)}",
+        "job": extracted.get("job_title"),
+        "assumed": assumed,
+        "notes": notes,
+    })

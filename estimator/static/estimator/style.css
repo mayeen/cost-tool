@@ -216,8 +216,6 @@ button:hover { background: #1d4ed8; }
 
 /* Selected route */
 .route-card.selected {
-  border: 2px solid #198754;
-  background: #f3faf6;
   box-shadow: 0 4px 12px rgba(25, 135, 84, 0.15);
 }
 

@@ -18,7 +18,7 @@ async function listen() {
     // listens for one sentence and stops at the first pause
     recognizer.recognizeOnceAsync((result) => {
       if (result.reason === SpeechSDK.ResultReason.RecognizedSpeech) {
-        transcript.textContent = result.text;
+        fillForm(result.text);
       } else {
         transcript.textContent = "Sorry, I did not catch that. Please try again.";
       }
@@ -31,5 +31,49 @@ async function listen() {
     micButton.disabled = false;
   }
 }
+// Send the text to Django, which fills the form, then open tab 1
+async function fillForm(text) {
+  transcript.textContent = `"${text}" Working it out...`;
+  try {
+    const response = await fetch("/voice/parse/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": document.querySelector("[name=csrfmiddlewaretoken]").value,
+      },
+      body: JSON.stringify({ text }),
+    });
+    const result = await response.json();
+    if (!response.ok) {
+      transcript.textContent = result.error;
+      return;
+    }
+    sessionStorage.setItem("voiceStep", "cost");
+    sessionStorage.setItem("voiceResult", JSON.stringify(result));
+    window.location.href = result.url;
+  } catch (error) {
+    console.error(error);
+    transcript.textContent = "Could not work out the request. Please try again.";
+  }
+}
+
+// After a voice request: show the cost on tab 1, then move on to tab 2
+function continueVoiceFlow() {
+  const step = sessionStorage.getItem("voiceStep");
+  const tab = document.body.dataset.tab;
+
+  if (step === "cost" && tab === "cost") {
+    transcript.textContent = "Here is the cost estimate. Opening the immigration tab in 6 seconds...";
+    sessionStorage.setItem("voiceStep", "immigration");
+    setTimeout(() => {
+      window.location.href = document.getElementById("tab-immigration").href;
+    }, 6000);
+  } else if (step === "immigration" && tab === "immigration") {
+    transcript.textContent = "Here are the immigration routes.";
+    sessionStorage.removeItem("voiceStep");
+  }
+}
+
+continueVoiceFlow();
 
 micButton.addEventListener("click", listen);
